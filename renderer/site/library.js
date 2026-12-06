@@ -38,5 +38,6 @@ const load = ({ base, product: p }) => ({ ...p, base, status: 'reviewed', module
   media: p.media && { ...p.media, film: at(base, p.media.film), poster: at(base, p.media.poster), filmLand: at(base, p.media.filmLand), posterLand: at(base, p.media.posterLand), explorer: p.media.explorer ? 'explorer.html' : '' },
   design: p.design && { ...p.design, drawing: at(base, p.design.drawing), plot: at(base, p.design.plot), filesBase: `${base}/files` } });
 export const packs = Object.fromEntries(products.map((x) => [x.product.id, load(x)]));
-export const defaultPack = products[0].product.id;
+// the product this page shows: window.PRODUCT (its folder name, set by the build in <folder>.html), else the first
+export const defaultPack = (products.find((x) => x.base === globalThis.PRODUCT) || products[0]).product.id;
 export const planned = products.flatMap((x) => x.product.planned || []);

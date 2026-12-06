@@ -46,7 +46,7 @@ function render(p) {
   const draft = p.status === 'draft', ok = has(p);
   $('#draft').hidden = !draft;
   $('#reg').textContent = p.regulatoryNote ? ` Regulated product: ${p.regulatoryNote}` : '';
-  document.title = `Build a ${p.name}`;
+  document.title = `Build a ${p.name}`; $('#pname').textContent = p.name;
   $('#nav').innerHTML = VIEWS.filter(([id]) => ok[id]).map(([id, n]) => `<button data-go="${id}">${n}</button>`).join('');
 
   // home

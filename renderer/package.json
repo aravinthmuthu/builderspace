@@ -13,5 +13,6 @@
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/outfit": "^5.3.0",
     "three": "^0.170.0"
-  }
+  },
+  "type": "module"
 }
