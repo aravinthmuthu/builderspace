@@ -1,0 +1,349 @@
+{
+ "name": "Reference machine R0",
+ "status": "First pass from working assumptions. Not reviewed by an engineer. Do not build from it yet.",
+ "assumptions": [
+  [
+   "Largest part",
+   "about a 120 mm cube",
+   "Small enough for a lab bench or a first build"
+  ],
+  [
+   "Materials",
+   "Aluminium, brass, plastics",
+   "Steel would need a much heavier and costlier machine"
+  ],
+  [
+   "Target accuracy",
+   "0.05 mm",
+   "A typical figure for a careful small machine; not yet agreed"
+  ],
+  [
+   "Travel",
+   "X 300 · Y 300 · Z 150 mm",
+   "Covers the part with room for the tilting table later"
+  ],
+  [
+   "Hardest cut",
+   "6 mm tool, 6 mm deep, 1.5 mm wide, in aluminium",
+   "Sets the design force"
+  ],
+  [
+   "Target cost",
+   "Not set",
+   "Needed before parts can be chosen"
+  ]
+ ],
+ "calcs": [
+  {
+   "id": "force",
+   "sub": "M1",
+   "title": "How hard does the cutter push?",
+   "explain": "Everything about the frame starts from the force of the cut. We pick the hardest cut the machine should make, work out how fast it removes metal, turn that into power, and turn power into force.",
+   "steps": [
+    {
+     "label": "Feed rate",
+     "how": "spindle speed × number of flutes × chip per flute",
+     "value": "1080 mm/min"
+    },
+    {
+     "label": "Metal removed per second",
+     "how": "depth of cut × width of cut × feed",
+     "value": "162 mm³/s"
+    },
+    {
+     "label": "Power at the cutter",
+     "how": "metal removed × 0.8 J per mm³ for aluminium",
+     "value": "130 W"
+    },
+    {
+     "label": "Speed of the cutting edge",
+     "how": "π × tool diameter × spindle speed",
+     "value": "5.65 m/s"
+    },
+    {
+     "label": "Cutting force",
+     "how": "power ÷ edge speed",
+     "value": "23 N"
+    },
+    {
+     "label": "Design force",
+     "how": "cutting force × 3 for dull tools and entry shocks",
+     "value": "69 N"
+    }
+   ],
+   "result": "Design the machine for 69 N at the tool.",
+   "verdict": "About the weight of a 7 kg mass. Small, because aluminium is soft and the tool is 6 mm."
+  },
+  {
+   "id": "stiffness",
+   "sub": "M1",
+   "title": "How stiff must the machine be?",
+   "explain": "A machine bends when the cutter pushes on it. If it bends too far, the part comes out wrong. We allow bending to use up only a share of the accuracy target and leave the rest for everything else that goes wrong.",
+   "steps": [
+    {
+     "label": "Accuracy target",
+     "how": "from the requirements",
+     "value": "0.05 mm"
+    },
+    {
+     "label": "Share allowed for bending",
+     "how": "a design choice",
+     "value": "20%"
+    },
+    {
+     "label": "Bending allowed at the tool",
+     "how": "target × share",
+     "value": "10 µm"
+    },
+    {
+     "label": "Stiffness needed",
+     "how": "design force ÷ bending allowed",
+     "value": "6.9 N/µm"
+    }
+   ],
+   "result": "The tool must not move more than 10 µm under 69 N, which is 6.9 N/µm.",
+   "verdict": "This is the number the frame, rails, screws and spindle together have to meet. It is demanding for a benchtop machine, and has to be measured on the finished frame."
+  },
+  {
+   "id": "screw",
+   "sub": "M2",
+   "title": "Which screw, and how fine can it move?",
+   "explain": "A ball screw turns the motor's rotation into straight-line motion. Its lead, the distance moved per turn, sets both how fine a step is and how fast the screw must spin. A long thin screw whips like a skipping rope if it spins too fast, so we check that too.",
+   "steps": [
+    {
+     "label": "Steps per turn",
+     "how": "motor steps × microsteps",
+     "value": "1600"
+    },
+    {
+     "label": "Steps per millimetre",
+     "how": "steps per turn ÷ screw lead",
+     "value": "320"
+    },
+    {
+     "label": "Smallest move",
+     "how": "1 ÷ steps per millimetre",
+     "value": "3.1 µm"
+    },
+    {
+     "label": "Screw speed at top speed",
+     "how": "rapid speed ÷ lead",
+     "value": "1000 rpm"
+    },
+    {
+     "label": "Safe screw speed, longest axis (X)",
+     "how": "standard whip formula for a screw fixed at one end and supported at the other, with a 20% margin",
+     "value": "7755 rpm"
+    }
+   ],
+   "result": "A 16 mm screw with 5 mm lead gives 3.1 µm steps and runs at 1000 rpm.",
+   "verdict": "Passes: the screw runs at 13% of its safe speed, and one step is 6% of the accuracy target."
+  },
+  {
+   "id": "motor",
+   "sub": "E2",
+   "title": "How strong must each motor be?",
+   "explain": "Each motor has to push against the cut, speed up the moving parts, overcome friction, and on the vertical axis lift the weight. The screw turns that push into a twisting force on the motor. Stepper motors lose torque as they spin faster, so the figure that matters is torque at running speed, not the holding torque printed on the label.",
+   "steps": [
+    {
+     "label": "Push needed",
+     "how": "design force + mass × acceleration + friction (+ weight on Z)",
+     "value": "per axis, below"
+    },
+    {
+     "label": "X axis",
+     "how": "push 97 N, then × 2 margin",
+     "value": "0.30 N·m at 1000 rpm"
+    },
+    {
+     "label": "Y axis",
+     "how": "push 114 N, then × 2 margin",
+     "value": "0.33 N·m at 1000 rpm"
+    },
+    {
+     "label": "Z axis",
+     "how": "push 154 N including its own weight, then × 2 margin",
+     "value": "0.39 N·m at 1000 rpm"
+    }
+   ],
+   "result": "Choose motors that still give 0.39 N·m at 1000 rpm.",
+   "verdict": "Check this against the motor maker's torque-speed curve at your supply voltage. A motor's holding torque is usually several times higher than what it delivers at this speed."
+  },
+  {
+   "id": "spindle",
+   "sub": "M4",
+   "title": "How much spindle power?",
+   "explain": "The spindle has to deliver the cutting power with room to spare, because small spindles give less than their rated power at low speed and heat up when run at their limit.",
+   "steps": [
+    {
+     "label": "Power at the cutter",
+     "how": "from the first calculation",
+     "value": "130 W"
+    },
+    {
+     "label": "Margin",
+     "how": "a design choice",
+     "value": "× 3"
+    },
+    {
+     "label": "Rated power to look for",
+     "how": "cutter power × margin",
+     "value": "389 W or more"
+    }
+   ],
+   "result": "A spindle rated 389 W or more, reaching at least 18000 rpm.",
+   "verdict": "Small tools need high speed more than high power, so check the speed range before the power rating."
+  }
+ ],
+ "axes": [
+  {
+   "axis": "X",
+   "joint": 0,
+   "scale": 320.0,
+   "max_vel": 83.3,
+   "max_acc": 1000,
+   "min": 0,
+   "max": 300,
+   "home_seq": 1
+  },
+  {
+   "axis": "Y",
+   "joint": 1,
+   "scale": 320.0,
+   "max_vel": 83.3,
+   "max_acc": 1000,
+   "min": 0,
+   "max": 300,
+   "home_seq": 1
+  },
+  {
+   "axis": "Z",
+   "joint": 2,
+   "scale": 320.0,
+   "max_vel": 83.3,
+   "max_acc": 1000,
+   "min": -150,
+   "max": 0,
+   "home_seq": 0
+  }
+ ],
+ "test": {
+  "feed": 1080,
+  "plunge": 360,
+  "depth": 1.0,
+  "slot_power": 86,
+  "design_power": 130,
+  "check": {
+   "cut_moves": 9,
+   "x": [
+    -30.0,
+    30.0
+   ],
+   "y": [
+    -30.0,
+    30.0
+   ],
+   "inside_stock": true
+  },
+  "measures": [
+   [
+    "Square",
+    "Side lengths on X and on Y",
+    "Scaling error on each axis"
+   ],
+   [
+    "Circle",
+    "Roundness, and flats at the four quadrants",
+    "Backlash where an axis reverses"
+   ],
+   [
+    "Diamond",
+    "Straightness of the 45° sides",
+    "How well two axes move together"
+   ]
+  ]
+ },
+ "masses": {
+  "parts": {
+   "base": 18.14,
+   "bed": 8.32,
+   "side_beam_left": 3.89,
+   "side_beam_right": 3.89,
+   "upright_left": 4.91,
+   "upright_right": 4.91,
+   "beam": 8.94,
+   "x_carriage": 1.73,
+   "z_plate": 1.46
+  },
+  "structure_moving_kg": {
+   "z": 1.5,
+   "x": 3.2,
+   "y": 21.9
+  },
+  "assumed_total_kg": {
+   "x": 8,
+   "y": 25,
+   "z": 6
+  },
+  "envelope": {
+   "width": 560,
+   "depth": 600,
+   "height": 620,
+   "beam_clearance": 390
+  },
+  "note": "Structure only, as solid aluminium blocks. Motors, spindle, rails and screws are extra.",
+  "rows": [
+   [
+    "X",
+    3.2,
+    8,
+    4.8
+   ],
+   [
+    "Y",
+    21.9,
+    25,
+    3.1
+   ],
+   [
+    "Z",
+    1.5,
+    6,
+    4.5
+   ]
+  ],
+  "verdict": "On Y, the structure alone uses most of the assumed moving mass, before the spindle, motors and rails are added. Either lighten those parts or raise the assumed mass and recalculate the motors."
+ },
+ "files": [
+  {
+   "name": "machine.json",
+   "what": "Every input number. Change one and regenerate everything.",
+   "kind": "settings"
+  },
+  {
+   "name": "layout.step",
+   "what": "CAD layout of the 3-axis machine, to open in FreeCAD, Fusion or SolidWorks.",
+   "kind": "CAD"
+  },
+  {
+   "name": "axes.ini",
+   "what": "LinuxCNC axis parameters. A fragment, not a complete configuration.",
+   "kind": "control"
+  },
+  {
+   "name": "test_part.ngc",
+   "what": "G-code for the square, circle and diamond test pattern.",
+   "kind": "CAM"
+  }
+ ],
+ "numbers": {
+  "design_force": 69,
+  "stiffness": 6.88,
+  "budget_um": 10,
+  "steps_mm": 320,
+  "res_um": 3.1,
+  "screw_rpm": 1000,
+  "torque": 0.39,
+  "spindle_w": 389
+ }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component explorer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<script type="importmap">__IMPORTMAP__</script>
+<script>window.PRODUCT = '__PRODUCT__';</script>
+<style>
+/* One visual world, the film's dark studio: single theme by choice.
+   Layout: full-bleed 3D stage, parts list on the left, detail panel on the right (bottom sheet on phones). */
+:root { color-scheme: dark; --bg: #0d0e10; --chip: rgba(14,15,17,.88); --line: rgba(255,255,255,.13);
+  --ink: #f4f5f6; --dim: #9a9ea5; --accent: #5fd6e3; --accent2: #f2a0b5;
+  --display: 'Outfit', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: radial-gradient(110% 80% at 50% 40%, #24262a 0%, #17181b 45%, #0b0c0d 100%) var(--bg);
+  color: var(--ink); font: 400 15px/1.45 var(--display); overflow: hidden; }
+canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font: 400 13px var(--display); color: var(--dim); }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<style>
+#top { position: fixed; left: 20px; top: 14px; right: 16px; display: flex; gap: 28px; align-items: baseline; flex-wrap: wrap; pointer-events: none; }
+#top > * { pointer-events: auto; }
+#brand { padding: 10px 14px; background: var(--chip); border: 1px solid var(--line); border-radius: 12px; }
+#brand h1 { font: 600 17px var(--display); }
+#tabs { display: flex; gap: 22px; }
+#tabs button { padding: 6px 0; font-size: 17px; color: var(--dim); border-bottom: 2px solid transparent; } #tabs button:hover { color: var(--ink); }
+#tabs button[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
+#explode { padding: 6px 0; font-size: 15px; color: var(--dim); border-bottom: 1px solid var(--line); } #explode:hover { color: var(--ink); }
+#explode[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+</style>
+<div id="top">
+  <div id="tabs" role="group" aria-label="Machine configuration"></div>
+  <button id="explode" aria-pressed="false">Explode all</button>
+</div>
+
+<style>
+#parts { position: fixed; left: 12px; top: 64px; bottom: 12px; width: 204px; overflow: auto; background: rgba(14,15,17,.6); border-radius: 10px; padding: 8px; scrollbar-width: thin; }
+#parts h2 { display: none; }
+#parts h3 { padding: 14px 8px 4px; color: var(--dim); }
+#parts h3:first-child { padding-top: 4px; }
+#parts button { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 8px; border-radius: 8px; font-size: 14px; }
+#parts button:hover, #parts button.hot { background: rgba(255,255,255,.07); }
+#parts button[aria-current="true"] { background: rgba(95,214,227,.16); box-shadow: inset 3px 0 0 var(--accent); }
+#parts button small { font: 400 10px var(--mono); color: var(--dim); letter-spacing: .06em; align-self: center; white-space: nowrap; }
+#hint { position: fixed; left: 236px; bottom: 16px; color: var(--dim); font-size: 13px; }
+</style>
+<nav id="parts" aria-label="Parts"><h2 class="mono">Parts</h2><div id="partlist"></div></nav>
+<div id="hint">Click a part to pull it out. Drag to rotate, scroll to zoom.</div>
+
+<style>
+#panel { position: fixed; right: 16px; top: 16px; bottom: 16px; width: min(360px, calc(100% - 32px)); overflow: auto; background: rgba(14,15,17,.82);
+  border-radius: 12px; padding: 20px; display: none; flex-direction: column; gap: 16px; }
+#panel.open { display: flex; }
+#panel header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+#panel h2 { font: 500 26px/1.15 var(--display); text-wrap: balance; }
+#panel .tagline { margin-top: 6px; color: var(--accent); }
+#close { color: var(--dim); border-bottom: 1px solid var(--line); white-space: nowrap; } #close:hover { color: var(--ink); }
+#panel p { color: #d5d7da; }
+#panel h3 { margin-bottom: 8px; }
+#spec { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; }
+#spec dt { color: var(--dim); } #spec dd { font-variant-numeric: tabular-nums; }
+#vendors { display: flex; flex-direction: column; }
+#vendors a { display: block; padding: 10px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+#vendors a:hover b { color: var(--accent); }
+#vendors b { font-weight: 500; } #vendors small { display: block; font-size: 13px; color: var(--dim); margin: 1px 0 3px; }
+#vendors span { color: #d5d7da; font-size: 14px; }
+.note { font-size: 13px; color: var(--dim); }
+body.overview #buy, body.overview #close { display: none; }
+body.overview #spec-h { display: none; }
+@media (max-width: 760px) {
+  #parts, #hint { display: none; }
+  #panel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 56%; }
+}
+</style>
+<aside id="panel" aria-live="polite">
+  <header><div><div class="mono" id="p-tag"></div><h2 id="p-name"></h2></div><button id="close">Back</button></header>
+  <p id="p-role"></p>
+  <section><h3 class="mono" id="spec-h">Typical spec</h3><dl id="spec"></dl></section>
+  <section id="buy"><h3 class="mono">Where to buy in India</h3><div id="vendors"></div><p class="note" id="p-vnote"></p></section>
+  <p class="note" id="p-checked"></p>
+</aside>
+
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Reference machine R0",
+  "status": "First pass from working assumptions. Not reviewed by an engineer. Do not build from it yet.",
+  "requirements": { "part_cube_mm": 120, "materials": "Aluminium, brass, plastics", "accuracy_mm": 0.05, "cost": null },
+  "travel_mm": { "x": 300, "y": 300, "z": 150 },
+  "reserve_rotary_mm": 180,
+  "cut": { "tool_d_mm": 6, "flutes": 2, "rpm": 18000, "chip_load_mm": 0.03, "axial_mm": 6, "radial_mm": 1.5,
+           "specific_energy_J_mm3": 0.8, "force_safety": 3 },
+  "stiffness": { "deflection_share": 0.2 },
+  "moving_mass_kg": { "x": 8, "y": 25, "z": 6 },
+  "drive": { "screw_d_mm": 16, "screw_root_mm": 13, "lead_mm": 5, "efficiency": 0.9, "motor_steps": 200, "microstep": 8,
+             "rapid_mm_min": 5000, "accel_mm_s2": 1000, "friction_N": 20, "rotor_inertia_kgm2": 3e-5,
+             "torque_safety": 2, "fixity_factor": 15.1, "screw_overhang_mm": 150 },
+  "spindle": { "max_rpm": 24000, "power_margin": 3 },
+  "test_part": { "stock_mm": [80, 80, 20], "square_mm": 60, "circle_d_mm": 44, "diamond_mm": 28, "depth_mm": 1.0, "safe_z_mm": 5 }
+}

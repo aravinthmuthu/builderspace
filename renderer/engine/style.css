@@ -1,0 +1,104 @@
+/* Look of the film: dark studio, tracked mono tags, chip callouts, HUD pill.
+   Everything is laid out on a fixed stage (default 1080 x 1920). */
+:root {
+  --accent: #5fd6e3;      /* cyan highlight */
+  --accent2: #f2a0b5;     /* pink secondary */
+  --ink: #f4f5f6;
+  --dim: #8d9299;
+  --chip: rgba(14, 15, 17, .86);
+  --line: rgba(255, 255, 255, .13);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  font-family: 'Outfit', sans-serif; color: var(--ink); background: #0d0e10; }
+#bg, #gl, #acc, #vignette, #scrim, #leaders, #ui { position: absolute; inset: 0; }
+#gl, #acc { width: 100%; height: 100%; }
+#acc { display: none; }
+
+/* backdrop: charcoal gradient with soft diagonal light sheets */
+#bg { background: radial-gradient(120% 70% at 50% 42%, #24262a 0%, #17181b 45%, #0b0c0d 100%); }
+#bg i { position: absolute; display: block; filter: blur(60px); opacity: .5; will-change: transform; }
+#bg .s1 { left: -30%; top: 8%; width: 120%; height: 26%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); transform: rotate(-38deg); }
+#bg .s2 { left: 10%; top: 48%; width: 130%; height: 20%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent); transform: rotate(-52deg); }
+#bg .s3 { left: -40%; top: 70%; width: 120%; height: 30%;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,.5), transparent); transform: rotate(24deg); }
+#vignette { background: radial-gradient(95% 75% at 50% 48%, transparent 55%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+
+/* brand tag, top right */
+#brand { position: absolute; right: 148px; top: 176px; font: 400 23px 'JetBrains Mono', monospace;
+  letter-spacing: .34em; color: #9a9ea5; }
+
+/* header: KICKER · value  +  accent sub line, or a sentence title */
+#header { position: absolute; left: 0; right: 0; top: 356px; text-align: center; }
+#header .h { position: absolute; left: 0; right: 0; top: 0; }
+#header .row { font: 500 43px 'Outfit'; letter-spacing: .01em; white-space: nowrap; }
+#header .kick { font: 400 38px 'JetBrains Mono', monospace; letter-spacing: .2em; color: #c9ccd1; }
+#header .dot { color: #6d7178; margin: 0 .35em; }
+#header .val { font: 700 46px 'JetBrains Mono', monospace; letter-spacing: .02em; }
+#header .sub { margin-top: 16px; font: 400 28px 'Outfit'; color: var(--accent); }
+#header .title { font: 600 44px 'Outfit'; }
+#header .big { font: 700 66px/1.12 'Outfit'; text-shadow: 0 4px 30px rgba(0,0,0,.8); }
+#header .h.bigwrap { top: -150px; }
+
+/* callout chips with leader lines */
+.label { position: absolute; padding: 14px 20px 15px 26px; background: var(--chip);
+  border: 1px solid var(--line); border-radius: 12px; white-space: nowrap;
+  box-shadow: 0 10px 40px rgba(0,0,0,.45); will-change: transform, opacity; }
+.label::before { content: ''; position: absolute; left: 11px; top: 16px; bottom: 16px; width: 3px;
+  border-radius: 2px; background: var(--accent); }
+.label.alt::before { background: #e9eaec; }
+.label .t { font: 700 30px 'Outfit'; letter-spacing: .04em; display: flex; gap: 40px;
+  justify-content: space-between; align-items: baseline; }
+.label .t small { font: 400 19px 'JetBrains Mono', monospace; color: var(--dim); letter-spacing: .04em; }
+.label .s { margin-top: 3px; font: 400 27px 'Outfit'; color: #d5d7da; }
+#leaders path { fill: none; stroke: rgba(255,255,255,.82); stroke-width: 1.6; }
+#leaders circle.ring { fill: rgba(0,0,0,.25); stroke: #fff; stroke-width: 2; }
+#leaders circle.pip { fill: var(--accent); }
+
+/* HUD pill */
+#hud { position: absolute; left: 0; right: 0; top: 1430px; display: flex; justify-content: center; }
+#hud .pill { display: flex; gap: 0; background: var(--chip); border: 1px solid var(--line);
+  border-radius: 14px; padding: 0 8px; height: 62px; align-items: center; }
+#hud .seg { display: flex; align-items: center; gap: 22px; padding: 0 22px; height: 100%; }
+#hud .seg + .seg { border-left: 1px solid var(--line); }
+#hud .k { font: 700 22px 'JetBrains Mono', monospace; letter-spacing: .28em; color: #a9adb3; }
+#hud .v { position: relative; font: 700 37px 'Outfit'; height: 46px; min-width: 24px; overflow: hidden; }
+#hud .v span { display: block; line-height: 46px; will-change: transform; }
+#hud .v span + span { position: absolute; left: 0; top: 0; }
+
+/* comparison rows + end card */
+#card { position: absolute; inset: 0; pointer-events: none; }
+.rowcard { position: absolute; left: 110px; right: 110px; padding: 22px 30px 24px 38px; background: var(--chip);
+  border: 1px solid var(--line); border-radius: 16px; }
+.rowcard::before { content: ''; position: absolute; left: 16px; top: 22px; bottom: 22px; width: 4px;
+  border-radius: 2px; background: var(--accent); }
+.rowcard .a { font: 700 36px 'JetBrains Mono', monospace; letter-spacing: .08em; display: flex; justify-content: space-between; }
+.rowcard .a small { font: 400 23px 'JetBrains Mono', monospace; color: var(--dim); letter-spacing: .12em; align-self: center; }
+.rowcard .b { margin-top: 6px; font: 400 30px 'Outfit'; color: #d5d7da; }
+.endcard { position: absolute; inset: 0; background: #0b0c0d; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; }
+.endcard .mark { font: 700 150px 'JetBrains Mono', monospace; letter-spacing: -.02em; }
+.endcard .mark b { color: var(--accent); font-weight: 700; }
+.endcard .mark i { font-style: normal; color: #565a61; margin: 0 .12em; }
+.endcard .name { margin-top: 26px; font: 600 54px 'Outfit'; }
+.endcard .cta { position: absolute; top: 1730px; font: 500 30px 'Outfit'; color: #d5d7da; }
+.endcard .cta b { background: var(--accent); color: #0b0c0d; padding: 2px 10px; border-radius: 6px;
+  font: 700 24px 'JetBrains Mono', monospace; letter-spacing: .08em; margin: 0 6px; }
+
+/* keeps header text readable when the model passes behind it */
+#scrim { background: linear-gradient(to bottom, rgba(8,9,10,.86) 0, rgba(8,9,10,.7) 21%, rgba(8,9,10,0) 34%),
+  linear-gradient(to top, rgba(8,9,10,.7) 0, rgba(8,9,10,0) 30%); pointer-events: none; }
+#header .row, #header .sub { text-shadow: 0 2px 18px rgba(0,0,0,.9); }
+
+/* landscape cut (1920 x 1080): same parts, re-seated */
+#stage.land #brand { right: 96px; top: 64px; }
+#stage.land #header { top: 62px; }
+#stage.land #header .h.bigwrap { top: 0; }
+#stage.land #hud { top: 968px; }
+#stage.land .rowcard { left: 110px; right: auto; width: 660px; }
+#stage.land .endcard .cta { top: 930px; }
+#stage.land #scrim { background: linear-gradient(to bottom, rgba(8,9,10,.86) 0, rgba(8,9,10,.6) 14%, rgba(8,9,10,0) 26%),
+  linear-gradient(to top, rgba(8,9,10,.6) 0, rgba(8,9,10,0) 22%); }
