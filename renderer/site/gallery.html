@@ -32,10 +32,6 @@ h1 { font: 500 clamp(44px, 7.4vw, 96px)/.98 var(--display); letter-spacing: -.02
 .card .tag { font: 400 12px var(--mono); letter-spacing: .2em; color: var(--dim); margin-top: auto; padding-top: 10px; }
 .card.live .tag { color: var(--accent); }
 .card.live:hover { border-color: rgba(95,214,227,.55); } .card.live:hover h2 { color: var(--accent); }
-.grid { padding-bottom: 56px; }
-.next { padding-bottom: 96px; } .next h3 { font: 400 13px var(--mono); letter-spacing: .2em; color: var(--dim); margin-bottom: 14px; }
-.next ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-.next li { border: 1px dashed rgba(255,255,255,.2); border-radius: 999px; padding: 8px 18px; color: var(--soft); font-size: 16px; }
 footer p { border-top: 1px solid var(--line); padding: 24px 0 48px; color: var(--dim); font-size: 14px; }
 </style>
 </head>
@@ -50,9 +46,6 @@ footer p { border-top: 1px solid var(--line); padding: 24px 0 48px; color: var(-
   <section class="grid" aria-label="Builds">
 __CARDS__
   </section>
-  <section class="next" aria-label="Planned builds"><h3>PLANNED</h3><ul>
-__PLANNED__
-  </ul></section>
 </main>
 <footer class="wrap"><p>The machines shown are illustrations, not validated designs.</p></footer>
 </body>

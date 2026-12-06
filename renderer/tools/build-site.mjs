@@ -45,12 +45,10 @@ for (const dir of dirs) {
 const page = fs.readFileSync(path.join(ROOT, 'site/index.html'), 'utf8');
 for (const n of names) fs.writeFileSync(path.join(OUT, `${n}.html`), page.replace('<head>', `<head>\n<script>window.PRODUCT = '${n}'; if (location.pathname.endsWith('/')) location.replace(location.pathname.slice(0, -1) + location.search + location.hash);</script>`));
 
-// the gallery, index.html: one card per product (in folder order), then the builds they list as planned
+// the gallery, index.html: one card per product, in folder order
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const list = (await import(path.join(OUT, 'products.js'))).default;
 const cards = list.map(({ base, product: p }) => `    <a class="card live" href="${base}"><img src="${base}/${p.media?.posterLand || p.media?.poster}" alt="">
       <div class="body"><h2>${esc(p.name.charAt(0).toUpperCase() + p.name.slice(1))}</h2><p>${esc(p.promise)}</p><span class="tag">OPEN</span></div></a>`);
-const planned = [...new Set(list.flatMap((x) => x.product.planned || []))];
-fs.writeFileSync(path.join(OUT, 'index.html'), fs.readFileSync(path.join(ROOT, 'site/gallery.html'), 'utf8').replace('__CARDS__', cards.join('\n'))
-  .replace('__PLANNED__', planned.map((n) => `    <li>${esc(n)}</li>`).join('\n')));
+fs.writeFileSync(path.join(OUT, 'index.html'), fs.readFileSync(path.join(ROOT, 'site/gallery.html'), 'utf8').replace('__CARDS__', cards.join('\n')));
 console.log(`site written to ${OUT} (${names.join(', ')})`);

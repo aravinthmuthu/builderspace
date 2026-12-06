@@ -40,7 +40,7 @@ Without them the film is built with music and effects only.
 ## How a product reaches the page
 
 `build-site.mjs` copies each product folder into `out/site/<folder>/` and writes `out/site/products.js`, a list of
-them. It writes `index.html`, the gallery (one card per product, then the builds they list as planned), and
+them. It writes `index.html`, the gallery (one card per product), and
 `<folder>.html` for each product: the site page with `window.PRODUCT` set to that folder. `library.js` reads that list, adds the shared process stages, and turns each product's relative file names
 into paths the page can load. `site.js` renders the product its page names (`window.PRODUCT`), else the first; the explorer is told which product to show by
 the name of its frame. Nothing in `site/`, `viewer/` or `engine/` names a product.
